@@ -13,12 +13,24 @@ import { LanClientsGuide } from './components/LanClientsGuide.tsx';
 import { VramCalculator } from './components/VramCalculator.tsx';
 import { GlossarioComponent } from './components/GlossarioComponent.tsx';
 import { ServerIcon } from './components/ServerIcon.tsx';
-import { BookOpen, ShieldCheck, ChevronRight } from 'lucide-react';
+import { PcToServerLoader } from './components/PcToServerLoader.tsx';
+import { BookOpen, ChevronRight } from 'lucide-react';
+
+function shouldShowInitialLoader(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return params.get('autostart') !== '1' && params.get('skipLoader') !== '1';
+}
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>('requisiti');
   const [serverRunning, setServerRunning] = useState<boolean>(true);
   const [endpointUrl, setEndpointUrl] = useState<string>('http://localhost:11434/v1');
+  const [showLoader, setShowLoader] = useState<boolean>(() => shouldShowInitialLoader());
+  const [loaderSession, setLoaderSession] = useState<{ key: number; autoClose: boolean }>({
+    key: 0,
+    autoClose: true,
+  });
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -28,8 +40,21 @@ export default function App() {
     }
   }, []);
 
+  const handleReplayTour = () => {
+    setLoaderSession((prev) => ({ key: prev.key + 1, autoClose: true }));
+    setShowLoader(true);
+  };
+
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#241F1A] flex flex-col font-serif selection:bg-[#E8DFC9] selection:text-[#8B4513] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      {showLoader && (
+        <PcToServerLoader
+          key={loaderSession.key}
+          autoCloseOnEnd={loaderSession.autoClose}
+          onComplete={() => setShowLoader(false)}
+        />
+      )}
+
       {/* Top Editorial Navigation */}
       <Header
         activeTab={activeTab}
@@ -37,6 +62,7 @@ export default function App() {
         serverRunning={serverRunning}
         onToggleServer={() => setServerRunning(!serverRunning)}
         endpointUrl={endpointUrl}
+        onReplayTour={handleReplayTour}
       />
 
       {/* Main Body */}

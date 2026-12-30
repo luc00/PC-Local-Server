@@ -5,8 +5,13 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(({ command }) => {
   return {
-    // In dev mode (AI Studio preview) serve from root '/'; on GitHub Actions production build serve from '/PC-Local-Server/'
-    base: command === 'serve' ? '/' : '/PC-Local-Server/',
+    // Serve from '/' in dev and on Vercel; use '/PC-Local-Server/' only for GitHub Pages Actions builds
+    base:
+      command === 'serve'
+        ? '/'
+        : process.env.GITHUB_ACTIONS === 'true'
+        ? '/PC-Local-Server/'
+        : '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

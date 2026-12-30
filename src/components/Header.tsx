@@ -46,10 +46,10 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => onTabChange('requisiti')}
             title="Torna alla Home"
           >
-            <div className="h-11 w-10 border border-[#C5B7A0] rounded bg-[#F4EFE6] flex items-center justify-center p-0.5 group-hover:border-[#8B4513] transition shadow-xs overflow-hidden shrink-0">
+            <div className="h-11 w-11 border border-[#C5B7A0] rounded bg-[#F4EFE6] flex items-center justify-center p-1.5 group-hover:border-[#8B4513] transition shadow-xs overflow-hidden shrink-0">
               <ServerIcon 
-                className="h-full w-full object-contain"
-                alt="Icona Server Rack AI"
+                className="h-full w-full object-contain mix-blend-multiply"
+                alt="Logo Server AI"
               />
             </div>
             <div className="min-w-0">

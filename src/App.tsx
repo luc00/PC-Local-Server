@@ -104,10 +104,10 @@ export default function App() {
           {/* Quick Glossary Section Bar in Footer */}
           <div className="p-4 rounded border border-[#DDD3C1] bg-[#FDFBF7] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="h-8 w-7 border border-[#D5C9B5] rounded bg-[#F4EFE6] p-0.5 shrink-0">
+              <div className="h-9 w-9 border border-[#D5C9B5] rounded bg-[#F4EFE6] p-1 shrink-0 flex items-center justify-center">
                 <ServerIcon 
-                  className="h-full w-full object-contain"
-                  alt="Server icon"
+                  className="h-full w-full object-contain mix-blend-multiply"
+                  alt="Logo Server AI"
                 />
               </div>
               <div className="text-left">

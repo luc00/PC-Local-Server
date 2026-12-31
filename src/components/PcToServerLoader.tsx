@@ -88,7 +88,6 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
     return () => media.removeEventListener('change', handler);
   }, []);
 
-  // Lock background scroll while intro is active
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -100,7 +99,6 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
     };
   }, []);
 
-  // Smooth 60fps animation clock
   useEffect(() => {
     if (!isPlaying || isExiting) {
       lastFrameRef.current = null;
@@ -136,7 +134,6 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
     return () => window.cancelAnimationFrame(rafId);
   }, [isPlaying, isExiting, autoCloseOnEnd]);
 
-  // Allow Escape key to close immediately without cluttering the visual screen
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -175,35 +172,21 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
       data-testid="pc-server-loader"
       data-phase={frame.phase.id}
       data-progress={frame.progress.toFixed(3)}
-      className={`fixed inset-0 z-[100] bg-[#FAF8F5] text-[#241F1A] flex items-center justify-center p-4 sm:p-8 overflow-hidden select-none transition-opacity duration-400 paper-texture ${
+      className={`fixed inset-0 z-[100] bg-[#FAF8F5] text-[#241F1A] flex items-center justify-center p-4 sm:p-8 overflow-hidden select-none transition-opacity duration-400 ${
         isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className="w-full max-w-4xl rounded border border-[#D8CCB7] bg-[#FDFBF7] shadow-[0_8px_30px_rgba(36,31,26,0.06)] relative overflow-hidden p-2 sm:p-4">
-        {/* Corner drafting registration marks */}
-        <span aria-hidden="true" className="absolute top-2 left-2 w-3 h-3 border-t border-l border-[#B8A890]" />
-        <span aria-hidden="true" className="absolute top-2 right-2 w-3 h-3 border-t border-r border-[#B8A890]" />
-        <span aria-hidden="true" className="absolute bottom-2 left-2 w-3 h-3 border-b border-l border-[#B8A890]" />
-        <span aria-hidden="true" className="absolute bottom-2 right-2 w-3 h-3 border-b border-r border-[#B8A890]" />
-
+      <div className="w-full max-w-4xl">
         <svg
           viewBox={`0 0 ${STAGE_WIDTH} ${STAGE_HEIGHT}`}
           className="w-full h-auto block"
           role="img"
           aria-label="Animazione meccanica in stile Transformers che trasforma un PC desktop a sinistra in un server rack a tre unità a destra"
         >
-          {/* Subtle drafting grid lines */}
-          <g stroke="#EDE5D6" strokeWidth="1" aria-hidden="true">
-            <line x1="20" y1="170" x2="860" y2="170" strokeDasharray="4 6" />
-            <line x1="166" y1="24" x2="166" y2="306" strokeDasharray="3 6" />
-            <line x1="440" y1="30" x2="440" y2="300" strokeDasharray="2 7" />
-            <line x1="712" y1="24" x2="712" y2="306" strokeDasharray="3 6" />
-          </g>
-
-          {/* Station labels pinned under left PC and right Server */}
+          {/* Minimal station labels */}
           <g className="font-typewriter" fontSize="12" letterSpacing="2" fill="#786A57">
             <text x="166" y="336" textAnchor="middle">
-              PC LOCALE
+              PC
             </text>
             <text
               x="440"
@@ -211,14 +194,14 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
               textAnchor="middle"
               fill={frame.phase.index >= 2 && frame.phase.index <= 4 ? TERRACOTTA : '#A49681'}
             >
-              {frame.phase.index >= 1 && frame.phase.index <= 4 ? 'TRASFORMAZIONE' : '→'}
+              →
             </text>
             <text x="712" y="336" textAnchor="middle" fill={frame.phase.index >= 4 ? INK : '#786A57'}>
               SERVER AI
             </text>
           </g>
 
-          {/* Curved mechanical drafting guide rails (PC → Server) */}
+          {/* Curved guide rails during morph */}
           {frame.railOpacity > 0.01 && (
             <g fill="none" opacity={frame.railOpacity} aria-hidden="true">
               {DRAFTING_RAILS.map((d, idx) => (
@@ -235,7 +218,7 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
             </g>
           )}
 
-          {/* Subtle dashed blueprint ghost of the original PC left behind */}
+          {/* Dashed ghost of the original PC */}
           {frame.pcGhostOpacity > 0.01 && (
             <g
               fill="none"
@@ -254,7 +237,7 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
             </g>
           )}
 
-          {/* Faint target registration silhouette of the Server on the right */}
+          {/* Faint target silhouette of the Server */}
           {frame.serverGhostOpacity > 0.01 && (
             <g
               fill="none"
@@ -273,7 +256,7 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
             </g>
           )}
 
-          {/* Expanding vintage ink stamp ring on final lock-in */}
+          {/* Expanding ink stamp ring on final lock-in */}
           {frame.lockStampOpacity > 0.01 && (
             <g
               transform={`translate(712, 176) scale(${frame.lockStampScale.toFixed(4)}) translate(-712, -176)`}
@@ -287,7 +270,7 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
             </g>
           )}
 
-          {/* Mid-air flying Transformers connector shards */}
+          {/* Mid-air flying connector shards */}
           {frame.shardOpacity > 0.01 && (
             <g opacity={frame.shardOpacity} aria-hidden="true">
               {SHARD_CONFIG.map((s, idx) => {
@@ -311,7 +294,7 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
             </g>
           )}
 
-          {/* Articulated PC stand neck (retracts upward during detach) */}
+          {/* Articulated PC stand neck */}
           {frame.neckAlpha > 0.01 && (
             <g
               opacity={frame.neckAlpha}
@@ -327,7 +310,7 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
             </g>
           )}
 
-          {/* Primary morphing mechanical chassis plates (bay3 → bay2 → bay1 → roof) */}
+          {/* Primary morphing chassis plates */}
           {frame.plates.map((plate) => {
             const d = quadToRoundedPath(plate.quad, plate.cornerRadius);
             return (
@@ -355,7 +338,7 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
             );
           })}
 
-          {/* Server top bevel bars (1 long + 1 short) */}
+          {/* Server top bevel bars */}
           {frame.topBars.map((bar) =>
             bar.opacity > 0.01 ? (
               <rect
@@ -371,7 +354,7 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
             ) : null
           )}
 
-          {/* 15 vertical vent pills punched left-to-right across all 3 bays */}
+          {/* 15 vertical vent pills */}
           {frame.ventBars.map((bar) =>
             bar.opacity > 0.01 ? (
               <rect
@@ -408,7 +391,7 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
             ) : null
           )}
 
-          {/* 3 circular power/status rings */}
+          {/* 3 circular power rings */}
           {frame.powerRings.map((ring) =>
             ring.opacity > 0.01 ? (
               <circle
@@ -424,7 +407,7 @@ export const PcToServerLoader: React.FC<PcToServerLoaderProps> = ({
             ) : null
           )}
 
-          {/* Brief kinetic terracotta ink sparks as bays lock together */}
+          {/* Kinetic terracotta sparks */}
           {frame.sparks.length > 0 && (
             <g stroke={TERRACOTTA} strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
               {frame.sparks.map((s) => (

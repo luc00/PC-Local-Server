@@ -1,15 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  Terminal, 
-  Copy, 
-  Check, 
-  Download, 
-  Wifi, 
-  Play, 
-  Info,
-  Globe,
-  Compass
-} from 'lucide-react';
+import { Copy, Check, Download } from 'lucide-react';
 import { generateServerScript, POPULAR_MODELS } from '../utils/hardwareChecker.ts';
 
 interface ServerConfiguratorProps {
@@ -53,7 +43,7 @@ export const ServerConfigurator: React.FC<ServerConfiguratorProps> = ({
     const ext = isWin ? 'ps1' : 'sh';
     const filename = `avvia-server-ai.${ext}`;
     const fileContent = isWin
-      ? `# Manuale Tecnico Server AI - Script per Windows PowerShell
+      ? `# Server AI Locale - Windows PowerShell
 # Esegui come Amministratore
 
 ${scriptData.installCommand}
@@ -61,7 +51,7 @@ ${scriptData.installCommand}
 ${scriptData.runCommand}
 `
       : `#!/usr/bin/env bash
-# Manuale Tecnico Server AI - Script per Unix/Linux/macOS
+# Server AI Locale - Unix/Linux/macOS
 
 ${scriptData.installCommand}
 
@@ -80,103 +70,58 @@ ${scriptData.runCommand}
   };
 
   return (
-    <div className="space-y-8 pb-16">
-      {/* Title */}
-      <div className="border border-[#DDD3C1] bg-[#FDFBF7] p-6 sm:p-8 rounded shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="text-[10px] font-mono tracking-widest uppercase text-[#8B4513]">
-            Capitolo II • Istruzioni Operative
-          </div>
-          <h2 className="font-vintage-serif text-2xl sm:text-3xl font-bold text-[#241F1A] mt-1">
-            Configurazione & Avvio del Servizio Locale
-          </h2>
-          <p className="text-xs sm:text-sm text-[#736654] font-serif mt-1">
-            Seleziona il motore di computazione per generare gli ordini da impartire al terminale del tuo calcolatore.
-          </p>
-        </div>
+    <div className="space-y-8 pb-12">
+      <div className="flex items-center justify-between gap-4 border-b border-[#E5DAC6] pb-4">
+        <h1 className="font-vintage-serif text-2xl sm:text-3xl font-bold text-[#241F1A]">
+          Configura Server
+        </h1>
 
         <button
           onClick={downloadScriptFile}
           type="button"
-          className="flex items-center gap-2 px-4 py-2 rounded bg-[#F4EFE6] hover:bg-[#EAE2D4] text-[#42382C] border border-[#CBBFA9] text-xs font-serif font-bold transition shadow-sm shrink-0"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#D5C9B5] hover:border-[#8B4513] text-[#241F1A] text-xs font-semibold transition cursor-pointer shrink-0"
         >
-          <Download className="w-4 h-4 text-[#8B4513]" />
-          <span>Salva Script (.{os === 'windows' ? 'ps1' : 'sh'})</span>
+          <Download className="w-3.5 h-3.5 text-[#8B4513]" />
+          <span>Salva (.{os === 'windows' ? 'ps1' : 'sh'})</span>
         </button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left Form (5 cols) */}
-        <div className="lg:col-span-5 space-y-5 border border-[#DDD3C1] bg-[#FDFBF7] p-6 rounded shadow-sm">
-          {/* Motore */}
-          <div className="space-y-2">
-            <label className="text-xs font-serif font-bold uppercase tracking-wider text-[#383025] block">
-              1. Motore d'Inferenza Locale:
-            </label>
-            <div className="space-y-2">
+        {/* Controls */}
+        <div className="lg:col-span-5 space-y-6">
+          <div className="space-y-1.5">
+            <span className="text-xs font-semibold text-[#241F1A] block">Motore</span>
+            <div className="divide-y divide-[#ECE3D4] border-y border-[#E5DAC6]">
               {[
-                { 
-                  id: 'ollama', 
-                  title: 'Ollama (Raccomandato)', 
-                  desc: 'Il più agevole. Gestione autonoma delle GPU e compatibilità nativa con lo standard OpenAI.',
-                  tag: 'Standard'
-                },
-                { 
-                  id: 'llama_cpp', 
-                  title: 'llama.cpp Server', 
-                  desc: 'Compilazione nativa in puro C++, massimo risparmio di risorse e quantizzazione estrema GGUF.',
-                  tag: 'C++ Diretto'
-                },
-                { 
-                  id: 'vllm', 
-                  title: 'vLLM Engine', 
-                  desc: 'Progettato per compiti continui e alto volume di richieste simultanee su stazioni di lavoro.',
-                  tag: 'Flusso Continuo'
-                },
-                { 
-                  id: 'docker_localai', 
-                  title: 'LocalAI (Docker)', 
-                  desc: 'Soluzione unificata in container per modelli di testo, trascrizione vocale e immagini.',
-                  tag: 'Container'
-                },
+                { id: 'ollama', title: 'Ollama', desc: 'Consigliato, compatibile OpenAI' },
+                { id: 'llama_cpp', title: 'llama.cpp', desc: 'C++ nativo, file GGUF' },
+                { id: 'vllm', title: 'vLLM', desc: 'Alto volume, workstation' },
+                { id: 'docker_localai', title: 'LocalAI (Docker)', desc: 'Container multi-modello' },
               ].map((m) => (
-                <div
+                <button
                   key={m.id}
+                  type="button"
                   onClick={() => {
-                    const eng = m.id as any;
+                    const eng = m.id as typeof engine;
                     setEngine(eng);
                     if (eng === 'ollama') setPort(11434);
                     else if (eng === 'llama_cpp') setPort(8080);
                     else if (eng === 'vllm') setPort(8000);
                     else setPort(8080);
                   }}
-                  className={`p-3 rounded border cursor-pointer transition-all ${
-                    engine === m.id
-                      ? 'bg-[#F4EFE6] border-[#8B4513] shadow-xs'
-                      : 'bg-[#FAF8F5] border-[#E2D8C6] hover:bg-[#F4EFE6] text-[#554A3B]'
+                  className={`w-full py-2.5 px-2 text-left flex items-baseline justify-between gap-2 transition cursor-pointer ${
+                    engine === m.id ? 'text-[#8B4513] font-semibold' : 'text-[#3D352B] hover:text-[#241F1A]'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-serif font-bold text-xs text-[#241F1A]">
-                      {m.title}
-                    </span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#ECE3D4] text-[#695B47] border border-[#DACFBF]">
-                      {m.tag}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-[#736756] font-serif mt-1">
-                    {m.desc}
-                  </p>
-                </div>
+                  <span className="text-xs">{engine === m.id ? `● ${m.title}` : m.title}</span>
+                  <span className="text-[11px] text-[#7A6D5B] font-normal text-right">{m.desc}</span>
+                </button>
               ))}
             </div>
           </div>
 
-          {/* Sistema Operativo */}
           <div className="space-y-1.5">
-            <label className="text-xs font-serif font-bold uppercase tracking-wider text-[#383025] block">
-              2. Sistema Operativo del Calcolatore:
-            </label>
+            <span className="text-xs font-semibold text-[#241F1A] block">Sistema operativo</span>
             <div className="grid grid-cols-3 gap-2">
               {[
                 { id: 'windows', label: 'Windows' },
@@ -186,11 +131,11 @@ ${scriptData.runCommand}
                 <button
                   key={o.id}
                   type="button"
-                  onClick={() => setOs(o.id as any)}
-                  className={`py-2 px-3 rounded text-center text-xs font-serif font-bold border transition ${
+                  onClick={() => setOs(o.id as typeof os)}
+                  className={`py-1.5 rounded text-xs border transition cursor-pointer ${
                     os === o.id
-                      ? 'bg-[#8B4513] text-[#FAF8F5] border-[#8B4513]'
-                      : 'bg-[#FAF8F5] border-[#DDD2BE] text-[#5C5040] hover:bg-[#F2ECE0]'
+                      ? 'bg-[#8B4513] text-[#FAF8F5] border-[#8B4513] font-semibold'
+                      : 'border-[#D8CCB7] text-[#4A4032] hover:border-[#8B4513]'
                   }`}
                 >
                   {o.label}
@@ -199,48 +144,41 @@ ${scriptData.runCommand}
             </div>
           </div>
 
-          {/* Rete */}
-          <div className="p-3.5 rounded bg-[#F8F4EC] border border-[#E8DEC9] space-y-3">
-            <label className="text-xs font-serif font-bold uppercase tracking-wider text-[#383025] block">
-              3. Modalità d'Ascolto sulla Rete:
-            </label>
-
-            <div className="flex items-start gap-2.5">
+          <div className="flex items-center justify-between gap-4 border-y border-[#E5DAC6] py-3">
+            <label htmlFor="lan-vintage-check" className="flex items-center gap-2 text-xs text-[#241F1A] cursor-pointer">
               <input
                 id="lan-vintage-check"
                 type="checkbox"
                 checked={bindLan}
                 onChange={(e) => setBindLan(e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-[#8B4513]"
+                className="w-3.5 h-3.5 accent-[#8B4513]"
               />
-              <label htmlFor="lan-vintage-check" className="text-xs font-serif text-[#3D3428] cursor-pointer">
-                <span className="font-bold block">Abilita accesso da tutta la rete locale (0.0.0.0)</span>
-                <span className="text-[#786B5A] text-[11px] block mt-0.5">
-                  Consente l'interrogazione da smartphone, portatili e altri calcolatori collegati allo stesso apparato Wi-Fi.
-                </span>
-              </label>
-            </div>
+              <span>Accesso LAN (0.0.0.0)</span>
+            </label>
 
-            <div className="flex items-center justify-between pt-2 border-t border-[#E5DAC6]">
-              <span className="text-xs font-serif text-[#4E4334]">Porta designata:</span>
+            <div className="flex items-center gap-2">
+              <label htmlFor="port-input" className="text-xs text-[#6D604E]">
+                Porta
+              </label>
               <input
+                id="port-input"
                 type="number"
                 value={port}
                 onChange={(e) => setPort(parseInt(e.target.value, 10) || 11434)}
-                className="w-20 bg-[#FAF8F5] border border-[#D5C9B5] text-[#241F1A] font-mono text-xs rounded px-2 py-1 text-center"
+                className="w-20 bg-[#FAF8F5] border border-[#D5C9B5] text-[#241F1A] font-mono text-xs rounded px-2 py-1 text-center focus:outline-none focus:border-[#8B4513]"
               />
             </div>
           </div>
 
-          {/* Modello */}
-          <div className="space-y-1">
-            <label className="text-xs font-serif font-bold uppercase tracking-wider text-[#383025] block">
-              4. Modello Iniziale:
+          <div className="space-y-1.5">
+            <label htmlFor="model-select" className="text-xs font-semibold text-[#241F1A] block">
+              Modello iniziale
             </label>
             <select
+              id="model-select"
               value={selectedModel}
               onChange={(e) => setSelectedModel(e.target.value)}
-              className="w-full bg-[#FAF8F5] border border-[#D5C9B5] text-[#241F1A] rounded px-3 py-2 text-xs font-serif focus:outline-none"
+              className="w-full bg-[#FAF8F5] border border-[#D5C9B5] text-[#241F1A] rounded px-3 py-2 text-xs focus:outline-none focus:border-[#8B4513]"
             >
               {POPULAR_MODELS.map((m) => (
                 <option key={m.id} value={m.ollamaCommand.replace('ollama run ', '')}>
@@ -251,90 +189,63 @@ ${scriptData.runCommand}
           </div>
         </div>
 
-        {/* Right Output Terminal & Code (7 cols) */}
+        {/* Commands */}
         <div className="lg:col-span-7 space-y-5">
-          {/* Phase 1: Installation */}
-          <div className="border border-[#DDD3C1] bg-[#FDFBF7] rounded shadow-sm overflow-hidden">
-            <div className="bg-[#F5EFE3] px-4 py-2.5 border-b border-[#E2D8C6] flex items-center justify-between">
-              <span className="font-serif text-xs font-bold text-[#3B3226]">
-                Fase I — Installazione & Istruzioni per {os.toUpperCase()}
-              </span>
+          <div className="border-b border-[#E5DAC6] pb-4 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-[#241F1A]">1. Installa ({os})</span>
               <button
                 onClick={() => handleCopy(scriptData.installCommand, 'install')}
                 type="button"
-                className="flex items-center gap-1 text-xs text-[#5C4F3F] hover:text-[#241F1A] px-2 py-0.5 rounded border border-[#DACFBF] bg-[#FAF8F5] transition"
+                className="flex items-center gap-1 text-xs text-[#6D604E] hover:text-[#241F1A] cursor-pointer"
               >
-                {copiedInstall ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#2B5435]" />
-                    <span className="text-[#2B5435] font-bold">Copiato!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-[#7A6D5B]" />
-                    <span>Copia</span>
-                  </>
-                )}
+                {copiedInstall ? <Check className="w-3.5 h-3.5 text-[#2B5435]" /> : <Copy className="w-3.5 h-3.5" />}
+                <span className={copiedInstall ? 'text-[#2B5435]' : ''}>{copiedInstall ? 'Copiato' : 'Copia'}</span>
               </button>
             </div>
-            <pre className="p-4 text-xs font-typewriter text-[#241F1A] bg-[#FAF8F5] overflow-x-auto leading-relaxed border-b border-[#F0E8D8] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <pre className="p-3 rounded bg-[#F5EFE3] text-xs font-typewriter text-[#241F1A] whitespace-pre-wrap break-words leading-relaxed">
               <code>{scriptData.installCommand}</code>
             </pre>
           </div>
 
-          {/* Phase 2: Start */}
-          <div className="border border-[#DDD3C1] bg-[#FDFBF7] rounded shadow-sm overflow-hidden">
-            <div className="bg-[#F5EFE3] px-4 py-2.5 border-b border-[#E2D8C6] flex items-center justify-between">
-              <span className="font-serif text-xs font-bold text-[#3B3226]">
-                Fase II — Avvio del Demone & Caricamento del Modello
-              </span>
+          <div className="border-b border-[#E5DAC6] pb-4 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-[#241F1A]">2. Avvia</span>
               <button
                 onClick={() => handleCopy(scriptData.runCommand, 'run')}
                 type="button"
-                className="flex items-center gap-1 text-xs text-[#5C4F3F] hover:text-[#241F1A] px-2 py-0.5 rounded border border-[#DACFBF] bg-[#FAF8F5] transition"
+                className="flex items-center gap-1 text-xs text-[#6D604E] hover:text-[#241F1A] cursor-pointer"
               >
-                {copiedRun ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#2B5435]" />
-                    <span className="text-[#2B5435] font-bold">Copiato!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-[#7A6D5B]" />
-                    <span>Copia</span>
-                  </>
-                )}
+                {copiedRun ? <Check className="w-3.5 h-3.5 text-[#2B5435]" /> : <Copy className="w-3.5 h-3.5" />}
+                <span className={copiedRun ? 'text-[#2B5435]' : ''}>{copiedRun ? 'Copiato' : 'Copia'}</span>
               </button>
             </div>
-            <pre className="p-4 text-xs font-typewriter text-[#1F2F24] bg-[#FAF8F5] overflow-x-auto leading-relaxed [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            <pre className="p-3 rounded bg-[#F5EFE3] text-xs font-typewriter text-[#1F2F24] whitespace-pre-wrap break-words leading-relaxed">
               <code>{scriptData.runCommand}</code>
             </pre>
           </div>
 
-          {/* Summary Details */}
-          <div className="p-4 rounded bg-[#F8F4EC] border border-[#E8DEC9] space-y-2 text-xs font-serif text-[#4A4032]">
-            <span className="font-bold text-[#241F1A] block">Indicazioni sull'Accesso:</span>
-            <p className="leading-relaxed text-[#5C5040]">{scriptData.notes}</p>
-            <div className="pt-2 font-mono text-[11px] text-[#8B4513] font-bold">
-              URL Base: http://{bindLan ? '0.0.0.0' : '127.0.0.1'}:{port}/v1
-            </div>
+          <div className="text-xs text-[#5C5040] space-y-1">
+            <p className="leading-relaxed">{scriptData.notes}</p>
+            <p className="font-mono text-[11px] text-[#8B4513] font-semibold">
+              Base URL: http://{bindLan ? '0.0.0.0' : '127.0.0.1'}:{port}/v1
+            </p>
           </div>
 
-          {/* Navigation Action Buttons */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+          <div className="flex items-center gap-3 pt-1">
             <button
               onClick={onGoToPlayground}
               type="button"
-              className="py-2.5 px-4 rounded bg-[#8B4513] hover:bg-[#72380F] text-[#FAF8F5] font-serif text-xs font-bold transition shadow-sm text-center"
+              className="py-2 px-4 rounded bg-[#8B4513] hover:bg-[#72380F] text-[#FAF8F5] text-xs font-semibold transition cursor-pointer"
             >
-              Testa l'API nel Banco di Prova →
+              Test API →
             </button>
             <button
               onClick={onGoToLanClients}
               type="button"
-              className="py-2.5 px-4 rounded bg-[#FAF8F5] hover:bg-[#F2ECE0] text-[#473D30] font-serif text-xs font-bold border border-[#D5C9B5] transition shadow-sm text-center"
+              className="py-2 px-4 rounded border border-[#D5C9B5] hover:border-[#8B4513] text-[#4A4032] text-xs transition cursor-pointer"
             >
-              Guida di Rete per Smartphone & LAN →
+              Guida LAN →
             </button>
           </div>
         </div>

@@ -14,7 +14,6 @@ import { VramCalculator } from './components/VramCalculator.tsx';
 import { GlossarioComponent } from './components/GlossarioComponent.tsx';
 import { ServerIcon } from './components/ServerIcon.tsx';
 import { PcToServerLoader } from './components/PcToServerLoader.tsx';
-import { BookOpen, ChevronRight } from 'lucide-react';
 
 function shouldShowInitialLoader(): boolean {
   if (typeof window === 'undefined') return false;
@@ -55,7 +54,6 @@ export default function App() {
         />
       )}
 
-      {/* Top Editorial Navigation */}
       <Header
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -65,8 +63,7 @@ export default function App() {
         onReplayTour={handleReplayTour}
       />
 
-      {/* Main Body */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8">
         {activeTab === 'requisiti' && (
           <HardwareRequirementsSection
             onGoToConfigurator={() => setActiveTab('configuratore')}
@@ -98,52 +95,20 @@ export default function App() {
         {activeTab === 'glossario' && <GlossarioComponent />}
       </main>
 
-      {/* Classical Colophon & Footer with Glossary Quick Link */}
-      <footer className="border-t border-[#E5DAC6] bg-[#FAF8F5] py-8 text-xs text-[#7A6D5B] font-serif mt-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          {/* Quick Glossary Section Bar in Footer */}
-          <div className="p-4 rounded border border-[#DDD3C1] bg-[#FDFBF7] flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="h-9 w-9 border border-[#D5C9B5] rounded bg-[#F4EFE6] p-1 shrink-0 flex items-center justify-center">
-                <ServerIcon 
-                  className="h-full w-full object-contain mix-blend-multiply"
-                  alt="Logo Server AI"
-                />
-              </div>
-              <div className="text-left">
-                <span className="font-bold text-[#241F1A] text-xs block font-vintage-serif">
-                  Glossario Concettuale dei Termini LLM
-                </span>
-                <span className="text-[11px] text-[#7A6D5B]">
-                  Quantizzazione, Finestre di Contesto, VRAM, Cache KV, Ollama & Formato GGUF
-                </span>
-              </div>
-            </div>
+      <footer className="border-t border-[#E5DAC6] py-5 text-xs text-[#7A6D5B] font-serif mt-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() => setActiveTab('glossario')}
+            className="flex items-center gap-2 hover:text-[#8B4513] transition cursor-pointer"
+          >
+            <ServerIcon className="h-5 w-5 object-contain mix-blend-multiply" alt="Logo Server AI" />
+            <span>Glossario</span>
+          </button>
 
-            <button
-              onClick={() => setActiveTab('glossario')}
-              type="button"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#F4EFE6] hover:bg-[#EAE2D2] text-[#8B4513] border border-[#D5C9B5] text-xs font-bold transition shrink-0"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Consulta il Glossario Completo</span>
-              <ChevronRight className="w-3 h-3" />
-            </button>
-          </div>
-
-          {/* Imprint line */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left pt-2 border-t border-[#EFE7D8]">
-            <div className="flex items-center gap-2 justify-center sm:justify-start">
-              <span className="font-bold text-[#3B3226]">Manuale Tecnico & Dispensa Computazionale</span>
-              <span>— Per la sovranità computazionale su hardware personale</span>
-            </div>
-
-            <div className="flex items-center gap-4 text-[#7A6D5B] text-[11px] justify-center">
-              <span>Elaborazione Privata al 100%</span>
-              <span>•</span>
-              <span className="font-mono">OpenAI v1 API Compatible</span>
-            </div>
-          </div>
+          <span className="font-mono text-[11px] text-[#8A7C6A]">
+            OpenAI v1 API · 100% locale
+          </span>
         </div>
       </footer>
     </div>
